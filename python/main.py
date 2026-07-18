@@ -176,18 +176,16 @@ def randrottest():
     Render.render(RENDER_SOLVED + FILE_FORMAT, grid)
 
 def rgb():
-    N = 11
+    N = 13
     randgrid = RandGrid(N, N, GridT = RotationalGrid)
     randgrid.pathfind()
     print(len(randgrid.storedpaths))
 
-    grid = randgrid.randStarsGeneral(100)
+    grid = randgrid.randStarsGeneral(100, 0)
 
     solver = Solver.Solver()
     solver.grid = grid
     solver.solve(1)
-
-    solver.apply(0)
 
     print(grid)
 
@@ -199,11 +197,26 @@ def rgb():
     Render.render(RENDER_SOLVED + FILE_FORMAT, grid, line = [Color.RGB_WHITE.value, Color.RGB_WHITE.value])
 
 
+def unit_test(testcase):
+    puzzle, expected = testcase()
+
+    solver = Solver.Solver()
+    solver.grid = puzzle
+    solver.solve(999999)
+
+    print(len(solver.solutions), "/", expected)
+
+    assert expected == len(solver.solutions)
 
 if __name__ == "__main__":
     START = time.perf_counter_ns()
 
 
+
+    unit_test(Presets.test0)
+    unit_test(Presets.test1)
+    unit_test(Presets.test2)
+    unit_test(Presets.test7)
 
     rgb()
 

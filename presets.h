@@ -362,6 +362,28 @@ std::pair<Grid, int> testcase6() {
     return {grid, 105};
 }
 
+std::pair<Grid, int> testcase7() {
+    Grid grid(9, 9);
+    grid.defaultPaths();
+
+    grid.set(4, 4, new Endpoint(true));
+    grid.set(8, 8, new Endpoint(false));
+
+    return {grid, 6762};
+}
+
+std::pair<Grid, int> testcase8() {
+    Grid grid(9, 9);
+    grid.defaultPaths();
+
+    grid.set(4, 4, new Endpoint(true));
+    grid.set(8, 8, new Endpoint(false));
+    grid.set(1, 7, new Star());
+    grid.set(7, 1, new Star());
+
+    return {grid, 2440};
+}
+
 std::pair<RotationalGrid, int> rotcase0() {
     RotationalGrid grid(11, 11);
     grid.defaultDiagonal();

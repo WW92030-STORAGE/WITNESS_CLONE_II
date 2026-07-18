@@ -21,7 +21,14 @@ import main
 WARM = 1
 TEST = 8
 
-TEST_FUNC = main.rgb
+
+def tester():
+    main.unit_test(Presets.test0)
+    main.unit_test(Presets.test1)
+    main.unit_test(Presets.test2)
+    main.unit_test(Presets.test7)
+
+TEST_FUNC = tester
 
 if __name__ == "__main__":
     AVG = 0

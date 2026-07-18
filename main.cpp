@@ -17,9 +17,11 @@ void unit_test_grid(std::pair<Grid, int> (*func)() = testcase1) {
     int numsols = test.second;
     solver.grid = &g;
 
-    solver.solve(INT_MAX);
+    solver.solve(INT_MAX, true);
 
     std::cout << solver.solutions.size() << "/" << numsols << "\n";
+
+    std::cout << "TRAV " << solver.ITERS << "\n";
 
     assert(solver.solutions.size() == numsols);
 }
@@ -35,9 +37,10 @@ void unit_test_rot(std::pair<RotationalGrid, int> (*func)() = rotcase1) {
     int numsols = test.second;
     solver.grid = &g;
 
-    solver.solve(INT_MAX);
+    solver.solve(INT_MAX, true);
 
     std::cout << solver.solutions.size() << "/" << numsols << "\n";
+    std::cout << "TRAV " << solver.ITERS << "\n";
 
     assert(solver.solutions.size() == numsols);
 }
@@ -55,6 +58,8 @@ int main() {
     unit_test_grid(testcase4);
     unit_test_grid(testcase5);
     unit_test_grid(testcase6);
+    unit_test_grid(testcase7);
+    unit_test_grid(testcase8);
 
     unit_test_rot(rotcase0);
     unit_test_rot(rotcase1);

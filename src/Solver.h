@@ -24,11 +24,12 @@ class Solver {
     public:
     Grid* grid;
     int numEnds = 1;
-    Utils::pointSet ends;
     int endsVisited = 0;
     std::vector<std::vector<Utils::point>> vis; // Each point stores its parent. The parent of the starting point is itself.
     std::vector<Utils::pointVec> solutions;
     RandGen PRNG;
+
+    uint64_t ITERS = 0;
 
     // vis
     Utils::point NIL = {-100, -100};
@@ -97,6 +98,7 @@ class Solver {
     }
 
     void path(Utils::point src, Utils::point prev, int numsol = 1, bool prune = false, bool verbose = false) {
+        ITERS++;
         if (solutions.size() >= numsol) return;
         if (verbose) std::cout << Utils::disp(src) << "\n";
         
@@ -147,15 +149,24 @@ class Solver {
         // Begin pruning
 
         // If we are blocked in two opposing directions but not the other two then we check the regions of the others
-        if (0 && prune) {
+        if (prune) {
 
             for (int i = 0; i < 4; i++) {
                 Utils::point p0 = {src.first + Utils::dx[i], src.second + Utils::dy[i]};
                 Utils::point p1 = {src.first + Utils::dx[(i + 1) & 3], src.second + Utils::dy[(i + 1) & 3]};
                 Utils::point p2 = {src.first + Utils::dx[(i + 3) & 3], src.second + Utils::dy[(i + 3) & 3]};
+
+                Utils::point p1x = {src.first + 2 * Utils::dx[(i + 1) & 3], src.second + 2 * Utils::dy[(i + 1) & 3]};
+                Utils::point p2x = {src.first + 2 * Utils::dx[(i + 3) & 3], src.second + 2 * Utils::dy[(i + 3) & 3]};
                 bool b1 = !grid->inBounds(p0);
                 bool b3 = !grid->inBounds(p1) || !(grid->isPathable(p1)) || containsVis(p1) || (grid->get(p1)->hasLine);
                 bool b4 = !grid->inBounds(p2) || !(grid->isPathable(p2)) || containsVis(p2) || (grid->get(p2)->hasLine);
+
+                bool b3x = !grid->inBounds(p1x) || !(grid->isPathable(p1x)) || containsVis(p1x) || (grid->get(p1x)->hasLine);
+                bool b4x = !grid->inBounds(p2x) || !(grid->isPathable(p2x)) || containsVis(p2x) || (grid->get(p2x)->hasLine);
+
+                b3 = b3 || b3x;
+                b4 = b4 || b4x;
                 if (b1 && !b3 && !b4) {
                     if (verbose) std::cout << "PRUNING ALLOWED\n" << Utils::to_string(src) << " " << Utils::to_string(p0) << " | " << Utils::to_string(p1) << "\n";
 
@@ -170,17 +181,17 @@ class Solver {
                     }
                     Utils::pointSet r2 = GridUtils::floodfill(grid, p2);
                     if (verbose) std::cout << "REGIONS COLLECTED\n";
+
+                    grid->setLine(src, 0);
                     
                     bool v1 = regionPruningValidation(r1);
                     if (verbose) std::cout << "v1 " << v1 << "\n";
                     if (!v1) {
-                        grid->setLine(src, 0);
                         continue;
                     }
                     bool v2 = regionPruningValidation(r2);
                     if (verbose) std::cout << "v2 " << v2 << "\n";
                     if (!v2) {
-                        grid->setLine(src, 0);
                         continue;
                     }
                     
@@ -237,8 +248,8 @@ class Solver {
     }
 
     void solve(int numsol = 1, bool prune = false, bool verbose = false) {
+        ITERS = 0;
         vis = std::vector<std::vector<Utils::point>>(grid->R, std::vector<Utils::point>(grid->C, NIL));
-        ends.clear();
         solutions.clear();
         numEnds = 0;
         endsVisited = 0;
@@ -250,7 +261,6 @@ class Solver {
             Endpoint* pp = dynamic_cast<Endpoint*>(p);
             if (!pp->isStart) {
                 numEnds++;
-                ends.insert(i);
             }
             else starts.insert(i);
         }

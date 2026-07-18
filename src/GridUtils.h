@@ -209,7 +209,7 @@ namespace GridUtils {
     
     */
 
-    // Retrieve a set of wrong symbol positions, ignoring cancels.
+    // Retrieve a set of wrong symbol positions, ignoring cancels or other recursive crap.
 
     Utils::pointSet validateRegionNoRecur(Grid* grid, Utils::pointSet& region) {
         Utils::pointSet violations;
@@ -268,7 +268,7 @@ namespace GridUtils {
         }
 
         // Check stars
-        auto stars = getActiveSymbols<Star>(grid);
+        auto stars = intersection(region, getActiveSymbols<Star>(grid));
         auto colorcount = getActiveColors(grid, region);
 
         for (auto star : stars) {
