@@ -266,7 +266,7 @@ class Grid {
     
     Utils::pointSet getSingleLine(Utils::point p) {
         Utils::pointSet res; 
-        int lineColor = get(p)->hasLine;
+        uint8_t lineColor = get(p)->hasLine;
         if (!lineColor) return res;
 
         for (int r = 0; r < R; r++) {
@@ -279,16 +279,19 @@ class Grid {
 
     std::vector<Utils::pointSet> getLines() {
         std::vector<Utils::pointSet> pp;
+        std::vector<Utils::pointSet> temp(256, Utils::pointSet());
         Utils::pointSet vis;
 
         for (int r = 0; r < R; r++) {
             for (int c = 0; c < C; c++) {
                 if (!get(r, c)->hasLine) continue;
                 if (vis.find({r, c}) != vis.end()) continue;
-                auto line = getSingleLine({r, c});
-                for (auto ll : line) vis.insert(ll);
-                if (line.size() > 0) pp.push_back(line);
+                temp[get(r, c)->hasLine].insert({r, c});
             }
+        }
+
+        for (auto x : temp) {
+            if (x.size()) pp.push_back(x);
         }
 
         return pp;
@@ -336,6 +339,20 @@ class Grid {
     }
 
     bool validatePath() {
+        Utils::pointVec ss;
+        for (int r = 0; r < R; r++) {
+            for (int c = 0; c < C; c++) {
+                auto ee = dynamic_cast<Endpoint*>(board[r][c]);
+                if (ee && ee->isStart && ee->hasLine) ss.push_back({r, c});
+            }
+        }
+        for (auto line : ss) {
+            if (!validateSinglePath(line)) return false;
+        }
+        return true;
+    }
+
+    bool validatePath2() {
         auto ss = getLines();
         for (auto line : ss) {
             if (!validateSinglePath(*(line.begin()))) return false;
