@@ -23,7 +23,7 @@ pub fn getViolationsNoRecursion(grid: &mut Grid::Grid) -> Utils::pointSet {
 
     for r in 0..grid.board.len() {
         for c in 0..grid.board[r].len() {
-            match grid.board[r][c].clone() {
+            match &grid.board[r][c] {
                 EPuzzleEntity::PathDot(x) => {
                     println!("PathDot {} {} : {:?}", r, c, x);
                 }
@@ -41,8 +41,6 @@ pub fn getViolations(grid: &mut Grid::Grid) -> Utils::pointSet {
 }
 
 pub fn Validate(grid: &mut Grid::Grid) -> bool {
-    if (!grid.validatePath()) {
-        return false;
-    }
+    
     return true;
 }

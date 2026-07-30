@@ -285,7 +285,6 @@ class Grid {
         for (int r = 0; r < R; r++) {
             for (int c = 0; c < C; c++) {
                 if (!get(r, c)->hasLine) continue;
-                if (vis.find({r, c}) != vis.end()) continue;
                 temp[get(r, c)->hasLine].insert({r, c});
             }
         }
@@ -300,6 +299,11 @@ class Grid {
     // A valid path in this grid has two endpoints with only one neighbor, all others have two degree, and the graph is connected.
     bool validateSinglePath(Utils::point p) {
         auto line = getSingleLine(p);
+
+        return validateSinglePath(line);
+    }
+
+    bool validateSinglePath(Utils::pointSet line) {
         Utils::pointSet activeStarts, activeEnds;
         // grab the start and end points of the grid, that are also on this line
         Utils::point theStart; // ideally only one here. 
@@ -338,7 +342,7 @@ class Grid {
         return Utils::contains(neighbors(theEnd), theStart);
     }
 
-    bool validatePath() {
+    bool validatePath2() {
         Utils::pointVec ss;
         for (int r = 0; r < R; r++) {
             for (int c = 0; c < C; c++) {
@@ -352,10 +356,10 @@ class Grid {
         return true;
     }
 
-    bool validatePath2() {
+    bool validatePath() {
         auto ss = getLines();
         for (auto line : ss) {
-            if (!validateSinglePath(*(line.begin()))) return false;
+            if (!validateSinglePath(line)) return false;
         }
         return true;
     }

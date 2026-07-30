@@ -74,7 +74,7 @@ const AABB MAXBB = {MINPT, MAXPT};
     }
     template <typename T>
     void pop(std::map<T, int>& m, T t) {
-        if (m.find(t) != m.end()) return;
+        if (m.find(t) == m.end()) return;
         (m.find(t))->second--;
         if (m.at(t) <= 0) m.erase(m.find(t));
     }
@@ -105,7 +105,7 @@ const AABB MAXBB = {MINPT, MAXPT};
     }
 
     point sub(point a, point b) {
-        return add(a, inv(b));
+        return {a.first - b.first, a.second - b.second};
     }
 
     // Rotate counterclockwise by 90 degrees

@@ -32,22 +32,25 @@ fn main() {
     let pd = EPuzzleEntity::EPuzzleEntity::PathDot(dot);
 
     println!(">>> {:?}\n", ep);
-
-    grid.set(0, 0, &ep);
     grid.set(0, 2, &pd);
-    grid.set(2, 2, &ep2);
 
-    grid.board[0][0].setPath(true);
-    grid.board[0][1].setPath(true);
-    grid.board[2][1].setPath(true);
-    grid.board[1][0].setPath(true);
-    grid.board[1][2].setPath(true);
-    grid.board[2][0].setPath(true);
+    grid.defaultDiagonal();
+
+    let path = vec![(0, 0), (0, 2), (2, 2)];
+    grid.drawPath(path, 1);
 
     println!("grid: \n{:?}", grid);
     println!("grid.disp(): \n{}", grid.disp());
 
     println!("(0, 0): {:?}", grid.board[0][0]);
+    println!("get(0, 0) = {:?}", grid.get(0, 0));
+    println!("get(0, -1) = {:?}", grid.get(0, -1));
 
     println!("{:?}", GridUtils::getViolationsNoRecursion(&mut grid));
+
+    println!("LINES {:?}", grid.getLines());
+
+    let aabb = ((8, 0), (2, 6));
+    let ccdd = Utils::resetBB(aabb);
+    println!("{:?} {:?} {:?}", aabb, ccdd, Utils::dims(ccdd));
 }
