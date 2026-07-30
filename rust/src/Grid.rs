@@ -13,7 +13,7 @@ use crate::EPuzzleEntity::EPuzzleEntity;
 pub struct Grid {
     pub R: usize,
     pub C: usize,
-    pub board: Vec<Vec<Rc<EPuzzleEntity>>>
+    pub board: Vec<Vec<EPuzzleEntity>>
 }
 
 impl Grid {
@@ -21,12 +21,16 @@ impl Grid {
         Self {
             R: r,
             C: c,
-            board: vec![vec![Rc::new(EPuzzleEntity::from(PuzzleEntity::PuzzleEntity::new())); c]; r],
+            board: vec![vec![EPuzzleEntity::from(PuzzleEntity::PuzzleEntity::new()); c]; r],
         }
     }
 
     pub fn set(&mut self, r: usize, c: usize, obj: &EPuzzleEntity) {
-        self.board[r][c] = Rc::new(obj.clone());
+        self.board[r][c] = obj.clone();
+    }
+
+    pub fn validatePath(&self) -> bool {
+        return true;
     }
 
     pub fn disp(&self) -> String {

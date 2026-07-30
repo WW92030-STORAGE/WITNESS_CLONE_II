@@ -16,4 +16,5 @@ use enum_dispatch::enum_dispatch;
 pub enum EPuzzleEntity {
     PuzzleEntity(PuzzleEntity::PuzzleEntity),
     Endpoint(PuzzleEntity::Endpoint),
+    PathDot(PuzzleEntity::PathDot),
 }

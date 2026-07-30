@@ -28,6 +28,11 @@ pub trait IPuzzleEntity: Debug {
     fn type_(&self) -> String { return String::from("IPuzzleEntity"); }
     fn disp(&self) -> String { return String::from("______"); }
     fn isActive(&self) -> bool { return false; }
+
+    fn setPath(&mut self, v: bool);
+    fn setLine(&mut self, v: u8);
+    fn setBlocker(&mut self, v: bool);
+    fn setActive(&mut self, v: bool);
 }
 
 // BEGIN PUZZLEENTITY STRUCT
@@ -79,6 +84,11 @@ impl IPuzzleEntity for PuzzleEntity {
     fn type_(&self) -> String { return self.type_.clone(); }
     fn disp(&self) -> String { return self.disp.clone(); }
     fn isActive(&self) -> bool { return self.isActive; }
+
+    fn setPath(&mut self, v: bool) { self.isPath = v; }
+    fn setLine(&mut self, v: u8) { self.hasLine = v; }
+    fn setBlocker(&mut self, v: bool) { self.isBlocker = v; }
+    fn setActive(&mut self, v: bool) { self.isActive = v; }
 }
 
 impl PuzzleEntity {
@@ -108,7 +118,7 @@ impl Default for Endpoint {
     fn default() -> Self {
         Self {
             color: EntityColor::Color::NIL,
-            isPath: false,
+            isPath: true,
             hasLine: 0,
             isBlocker: false,
             type_: String::from("Endpoint"),
@@ -143,9 +153,79 @@ impl IPuzzleEntity for Endpoint {
     fn type_(&self) -> String { return self.type_.clone(); }
     fn disp(&self) -> String { return self.disp.clone(); }
     fn isActive(&self) -> bool { return self.isActive; }
+
+    fn setPath(&mut self, v: bool) { self.isPath = v; }
+    fn setLine(&mut self, v: u8) { self.hasLine = v; }
+    fn setBlocker(&mut self, v: bool) { self.isBlocker = v; }
+    fn setActive(&mut self, v: bool) { self.isActive = v; }
 }
 
 impl Endpoint {
+    pub fn new() -> Self {
+        return Self::default();
+    }
+}
+
+// PATH DOT
+
+#[derive(Debug, Clone)]
+pub struct PathDot {
+    pub color: EntityColor::Color,
+    pub isPath: bool,
+    pub hasLine: u8,
+    pub isBlocker: bool,
+    pub type_: String,
+    pub disp: String,
+    pub isActive: bool,
+
+    pub restriction: u8,
+}
+
+impl Default for PathDot {
+    fn default() -> Self {
+        Self {
+            color: EntityColor::Color::NIL,
+            isPath: true,
+            hasLine: 0,
+            isBlocker: false,
+            type_: String::from("PathDot"),
+            disp: String::from("PATHDT"),
+            isActive: false,
+            restriction: 0,
+        }
+    }
+}
+
+impl IPuzzleEntity for PathDot {
+    fn init(&mut self) {
+        
+    }
+
+    fn getregs(&self) -> (bool, u8, bool) {
+        return (self.isPath, self.hasLine, self.isBlocker);
+    }
+
+    fn setregs(&mut self, v: (bool, u8, bool)) {
+        self.isPath = v.0;
+        self.hasLine = v.1;
+        self.isBlocker = v.2;
+    }
+
+    fn color(&self) -> EntityColor::Color { return self.color.clone(); }
+    fn isPath(&self) -> bool { return self.isPath; }
+    fn hasLine(&self) -> u8 { return self.hasLine; }
+    fn isBlocker(&self) -> bool { return self.isBlocker; }
+    fn type_(&self) -> String { return self.type_.clone(); }
+    fn disp(&self) -> String { return self.disp.clone(); }
+    fn isActive(&self) -> bool { return self.isActive; }
+
+    fn setPath(&mut self, v: bool) { self.isPath = v; }
+    fn setLine(&mut self, v: u8) { self.hasLine = v; }
+    fn setBlocker(&mut self, v: bool) { self.isBlocker = v; }
+    fn setActive(&mut self, v: bool) { self.isActive = v; }
+}
+
+impl PathDot {
     pub fn new() -> Self {
         return Self::default();
     }
